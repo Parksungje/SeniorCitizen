@@ -1,15 +1,14 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using DG.Tweening;
 using TMPro;
-using Unity.VisualScripting;
+using UnityEngine;
 
 public class TextFade : MonoBehaviour
 {
-    public Tween _tween;
-    public void Fade(TMP_Text text, float value, float delay)
+    private Tween _tween;
+
+    public void Fade(TMP_Text text, float value, float duration)
     {
-        _tween = text.DOFade(value, delay);
+        _tween?.Kill();
+        _tween = text.DOFade(value, duration);
     }
 }

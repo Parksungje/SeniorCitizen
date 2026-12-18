@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -7,28 +5,28 @@ public class Timer : MonoBehaviour
 {
     public TMP_Text timerText;
     public float time = 120;
-    private float selectCountdown;
+
+    private float _remaining;
 
     private void Start()
     {
-        selectCountdown = time;
+        _remaining = time;
     }
 
     private void Update()
     {
-        TimerStart();
+        Tick();
     }
 
-    public void TimerStart()
+    private void Tick()
     {
-        if (Mathf.Floor(selectCountdown) <= 0)
+        if (Mathf.Floor(_remaining) <= 0)
         {
             Time.timeScale = 0;
+            return;
         }
-        else
-        {
-            selectCountdown -= Time.deltaTime;
-            timerText.text = Mathf.Floor(selectCountdown).ToString();
-        }
+
+        _remaining -= Time.deltaTime;
+        timerText.text = Mathf.Floor(_remaining).ToString();
     }
 }

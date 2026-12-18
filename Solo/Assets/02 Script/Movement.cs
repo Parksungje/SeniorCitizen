@@ -1,24 +1,22 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Movement : MonoBehaviour
 {
+    private static readonly int MoveHash = Animator.StringToHash("Move");
+
     [SerializeField] private float speed = 5f;
-    Animator animator;
+
+    private Animator _animator;
 
     private void Awake()
     {
-        animator = GetComponent<Animator>();
+        _animator = GetComponent<Animator>();
     }
 
-    void Update()
+    private void Update()
     {
-        float h = Input.GetAxisRaw("Horizontal");
-        float v = Input.GetAxisRaw("Vertical");
-        Vector3 moveDir = new Vector3(h, v, 0);
-        transform.position += moveDir * speed * Time.deltaTime;
-        animator.SetBool("Move",moveDir != Vector3.zero);
-
+        Vector3 direction = new Vector3(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"), 0);
+        transform.position += direction * (speed * Time.deltaTime);
+        _animator.SetBool(MoveHash, direction != Vector3.zero);
     }
 }

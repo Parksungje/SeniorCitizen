@@ -1,21 +1,19 @@
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 public class PlayerRenderer : MonoBehaviour
 {
     private SpriteRenderer _renderer;
+    private Camera _camera;
+
     private void Awake()
     {
         _renderer = GetComponent<SpriteRenderer>();
-    }
-    private void Update()
-    {
-        Flip();
+        _camera = Camera.main;
     }
 
-    private void Flip()
+    private void Update()
     {
-        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        _renderer.flipX = mousePos.x < transform.position.x;
+        Vector2 mousePosition = _camera.ScreenToWorldPoint(Input.mousePosition);
+        _renderer.flipX = mousePosition.x < transform.position.x;
     }
 }

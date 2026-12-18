@@ -1,35 +1,40 @@
-using UnityEngine;
 using System.Collections;
-using UnityEngine.UI;
-using UnityEngine.EventSystems;
 using TMPro;
+using UnityEngine;
 
 public class TextBlink : MonoBehaviour
 {
-    private TMP_Text flashingText;
-    private Coroutine _corou;
-    void Awake()
+    private const string Message = "Click to Start";
+
+    private readonly WaitForSeconds _interval = new WaitForSeconds(0.6f);
+
+    private TMP_Text _text;
+    private Coroutine _blink;
+
+    private void Awake()
     {
-        flashingText = GetComponent<TMP_Text>();
+        _text = GetComponent<TMP_Text>();
     }
+
     private void OnEnable()
     {
-        _corou = StartCoroutine(BlinkText());
+        _blink = StartCoroutine(Blink());
     }
 
     private void OnDisable()
     {
-        if (_corou != null)
-            StopCoroutine(_corou);
+        if (_blink != null)
+            StopCoroutine(_blink);
     }
-    public IEnumerator BlinkText()
+
+    private IEnumerator Blink()
     {
         while (true)
         {
-            flashingText.text = "";
-            yield return new WaitForSeconds(.6f);
-            flashingText.text = "Click to Start";
-            yield return new WaitForSeconds(.6f);
+            _text.text = string.Empty;
+            yield return _interval;
+            _text.text = Message;
+            yield return _interval;
         }
     }
 }

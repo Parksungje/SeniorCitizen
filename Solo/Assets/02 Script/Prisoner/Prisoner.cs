@@ -1,9 +1,10 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public abstract class Prisoner : MonoBehaviour
 {
     private static int _caughtCount;
+
+    private readonly ISceneNavigator _navigator = new SceneNavigator();
 
     protected abstract int TotalCount { get; }
     protected abstract string NextScene { get; }
@@ -22,6 +23,6 @@ public abstract class Prisoner : MonoBehaviour
         _caughtCount++;
 
         if (_caughtCount == TotalCount)
-            SceneManager.LoadScene(NextScene);
+            _navigator.Load(NextScene);
     }
 }

@@ -3,17 +3,16 @@ using UnityEngine;
 public class PlayerRenderer : MonoBehaviour
 {
     private SpriteRenderer _renderer;
-    private Camera _camera;
+    private IPlayerInputSource _input;
 
     private void Awake()
     {
         _renderer = GetComponent<SpriteRenderer>();
-        _camera = Camera.main;
+        _input = new LegacyPlayerInputSource(Camera.main);
     }
 
     private void Update()
     {
-        Vector2 mousePosition = _camera.ScreenToWorldPoint(Input.mousePosition);
-        _renderer.flipX = mousePosition.x < transform.position.x;
+        _renderer.flipX = _input.PointerWorldPosition.x < transform.position.x;
     }
 }

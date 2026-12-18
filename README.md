@@ -22,10 +22,12 @@
 Solo/Assets/
 ├── 01. Scenes/   GameStart, Stage1~5, Clear
 ├── 02 Script/
-│   ├── Core/     타이머, 게임 매니저
+│   ├── Input/    IPlayerInputSource와 레거시 Input 구현 (입력 교체 지점)
+│   ├── Flow/     씬 이름, 씬 이동(ISceneNavigator), 게임 오버 흐름
+│   ├── Core/     타이머(만료 이벤트), 타이머 매니저
 │   ├── Prisoner/ 탈옥수 공통 로직(Prisoner)과 스테이지별 설정
-│   ├── UI/       씬 전환, 텍스트 연출
-│   └── ...       이동, 입력, 손전등
+│   ├── UI/       씬 전환 버튼, 텍스트 연출
+│   └── ...       이동, 손전등, 플레이어 렌더러
 └── 05 Tilemap/   스테이지 타일맵
 ```
 

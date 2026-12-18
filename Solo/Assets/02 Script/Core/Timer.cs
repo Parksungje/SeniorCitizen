@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -8,6 +9,10 @@ public class Timer : MonoBehaviour
 
     private float _remaining;
 
+    public event Action Expired;
+
+    public bool IsExpired { get; private set; }
+
     private void Start()
     {
         _remaining = time;
@@ -15,14 +20,13 @@ public class Timer : MonoBehaviour
 
     private void Update()
     {
-        Tick();
-    }
+        if (IsExpired)
+            return;
 
-    private void Tick()
-    {
         if (Mathf.Floor(_remaining) <= 0)
         {
-            Time.timeScale = 0;
+            IsExpired = true;
+            Expired?.Invoke();
             return;
         }
 

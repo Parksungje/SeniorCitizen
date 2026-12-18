@@ -1,10 +1,4 @@
-using UnityEngine;
-using UnityEngine.SceneManagement;
-
-public class SceneLoad : MonoBehaviour
+public class SceneLoad : SceneLoadButton
 {
-    public void ScenceLoad()
-    {
-        SceneManager.LoadScene("Stage1");
-    }
+    protected override string TargetScene => SceneNames.Stage(1);
 }

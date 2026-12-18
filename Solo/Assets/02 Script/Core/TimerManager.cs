@@ -1,17 +1,29 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class TimerManager : MonoBehaviour
 {
     [SerializeField] private GameObject failUI;
+    [SerializeField] private Timer timer;
 
-    private void Update()
+    private GameOverFlow _gameOver;
+
+    private void Awake()
     {
-        if (Time.timeScale != 0)
-            return;
+        _gameOver = new GameOverFlow(new SceneNavigator(), failUI);
 
-        failUI.SetActive(true);
-        Time.timeScale = 1;
-        SceneManager.LoadScene("GameStart");
+        if (timer == null)
+            timer = FindFirstObjectByType<Timer>();
+    }
+
+    private void OnEnable()
+    {
+        if (timer != null)
+            timer.Expired += _gameOver.Trigger;
+    }
+
+    private void OnDisable()
+    {
+        if (timer != null)
+            timer.Expired -= _gameOver.Trigger;
     }
 }

@@ -1,10 +1,4 @@
-using UnityEngine;
-using UnityEngine.SceneManagement;
-
-public class SceneLoadClear : MonoBehaviour
+public class SceneLoadClear : SceneLoadButton
 {
-    public void ScenceLoad()
-    {
-        SceneManager.LoadScene("GameStart");
-    }
+    protected override string TargetScene => SceneNames.GameStart;
 }

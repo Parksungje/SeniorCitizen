@@ -1,9 +1,15 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayerInput : MonoBehaviour
 {
     [SerializeField] private GameObject failUI;
+
+    private GameOverFlow _gameOver;
+
+    private void Awake()
+    {
+        _gameOver = new GameOverFlow(new SceneNavigator(), failUI);
+    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -11,7 +17,6 @@ public class PlayerInput : MonoBehaviour
             return;
 
         Destroy(gameObject);
-        failUI.SetActive(true);
-        SceneManager.LoadScene("GameStart");
+        _gameOver.Trigger();
     }
 }

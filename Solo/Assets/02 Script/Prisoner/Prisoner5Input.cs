@@ -1,31 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.SceneManagement;
-
-public class Prisoner5Input : MonoBehaviour
+public class Prisoner5Input : Prisoner
 {
-    private int totalEnemyCount;
-    static private int enemyCount;
-    private void Awake()
-    {
-        totalEnemyCount = 6;
-        enemyCount = 0;
-    }
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-
-        if (collision.CompareTag("Light"))
-        {
-            Destroy(gameObject);
-            enemyCount++;
-            print(enemyCount);
-            if (totalEnemyCount == enemyCount)
-            {
-                SceneManager.LoadScene("Clear");
-            }
-
-
-        }
-    }
+    protected override int TotalCount => 6;
+    protected override string NextScene => "Clear";
 }
